@@ -80,6 +80,28 @@ class TestServer(unittest.TestCase):
         status_404, _, _ = self._request("GET", "/zzzzz")
         self.assertEqual(status_404, 404)
 
+    def test_table_collision_highlight_both_modes(self):
+        # 26개 URL 등록 시 base62 코드 '1'(ord=49)과 'q'(ord=113, 113-49=64)가 M=64에서 반드시 충돌
+        for i in range(2, 27):
+            form = urlencode([("url", f"https://example.org/collision-proof/{i}")])
+            status, _, _ = self._request(
+                "POST",
+                "/shorten",
+                body=form,
+                headers={"Content-Type": "application/x-www-form-urlencoded"},
+            )
+            self.assertEqual(status, 200)
+
+        status_c, _, body_c = self._request("GET", "/table?mode=chaining")
+        self.assertEqual(status_c, 200)
+        self.assertIn("충돌 (", body_c)
+        self.assertIn("ord(q)[113]", body_c)
+
+        status_l, _, body_l = self._request("GET", "/table?mode=linear")
+        self.assertEqual(status_l, 200)
+        self.assertIn("충돌 이동 (+", body_l)
+        self.assertIn("ord(q)[113]", body_l)
+
 
 if __name__ == "__main__":
     unittest.main()

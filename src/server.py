@@ -88,6 +88,8 @@ def _page_shell(title: str, body: str) -> bytes:
   .b-occ {{ background: #dbeafe; color: #1e40af; }}
   .b-emp {{ background: #f1f5f9; color: #64748b; }}
   .b-del {{ background: #fee2e2; color: #991b1b; }}
+  .b-col {{ background: #fef3c7; color: #92400e; margin-left: 4px; }}
+  tr.row-col {{ background: #fffbeb; }}
   .tabs {{ display: flex; gap: 8px; margin-bottom: 12px; }}
   .tabs a {{ padding: 6px 12px; border-radius: 6px; text-decoration: none; font-weight: 700; border: 1px solid #cbd5e1; color: #334155; background: #fff; }}
   .tabs a.active {{ background: #0f4c5c; color: #fff; border-color: #0f4c5c; }}
@@ -189,29 +191,41 @@ def make_handler(store: ShortenerStore):
 
             if selected == "chaining":
                 rows = []
+                collided_buckets = 0
+                max_chain = 0
                 for idx, chain in tbl.inspect_state():
                     if not chain:
                         rows.append(f"<tr><td><code>{idx}</code></td><td><span class='badge b-emp'>EMPTY</span></td><td>-</td></tr>")
                     else:
+                        if len(chain) > max_chain:
+                            max_chain = len(chain)
+                        is_col = len(chain) >= 2
+                        if is_col:
+                            collided_buckets += 1
+                        col_badge = f"<span class='badge b-col'>충돌 ({len(chain)}개)</span>" if is_col else ""
+                        row_cls = " class='row-col'" if is_col else ""
                         nodes = []
                         formulas = []
                         for k, v in chain:
                             nodes.append(f"<code>{html.escape(k)}</code> → {html.escape(str(v))}")
                             formulas.append(f"<b>{html.escape(k)}</b>: {_format_horner_formula(k, cap)}")
                         rows.append(
-                            f"<tr><td><code>{idx}</code></td>"
+                            f"<tr{row_cls}><td><code>{idx}</code>{col_badge}</td>"
                             f"<td>{' &rarr; '.join(nodes)}</td>"
                             f"<td class='formula'>{'<br>'.join(formulas)}</td></tr>"
                         )
                 grid_html = (
-                    "<table><thead><tr><th style='width:8%'>버킷</th><th style='width:42%'>연결 리스트 체인</th>"
-                    "<th style='width:50%'>호너 해시 계산 근거 (base=31)</th></tr></thead><tbody>"
+                    "<table><thead><tr><th style='width:13%'>버킷</th><th style='width:39%'>연결 리스트 체인</th>"
+                    "<th style='width:48%'>호너 해시 계산 근거 (base=31)</th></tr></thead><tbody>"
                     + "".join(rows)
                     + "</tbody></table>"
                 )
+                extra_stat = f" · 충돌 버킷 <code>{collided_buckets}개</code> · 최대 체인 <code>{max_chain}</code>"
                 title_label = "개별 체이닝 (Separate Chaining)"
             else:
                 rows = []
+                displaced_cnt = 0
+                max_dist = 0
                 for idx, st, k, v, home, dist in tbl.inspect_state():
                     if st == "EMPTY":
                         rows.append(
@@ -224,26 +238,34 @@ def make_handler(store: ShortenerStore):
                             f"<td>&lt;tombstone&gt;</td><td>-</td><td>-</td></tr>"
                         )
                     else:
+                        is_col = dist > 0
+                        if is_col:
+                            displaced_cnt += 1
+                            if dist > max_dist:
+                                max_dist = dist
+                        col_badge = f"<span class='badge b-col'>충돌 이동 (+{dist})</span>" if is_col else ""
+                        row_cls = " class='row-col'" if is_col else ""
                         rows.append(
-                            f"<tr><td><code>{idx}</code></td><td><span class='badge b-occ'>OCCUPIED</span></td>"
+                            f"<tr{row_cls}><td><code>{idx}</code></td><td><span class='badge b-occ'>OCCUPIED</span></td>"
                             f"<td><code>{html.escape(k)}</code> → {html.escape(str(v))}</td>"
-                            f"<td>초기 <code>{home}</code> (이동 +{dist})</td>"
+                            f"<td>초기 <code>{home}</code> → <code>{idx}</code>{col_badge}</td>"
                             f"<td class='formula'>{_format_horner_formula(k, cap)}</td></tr>"
                         )
                 grid_html = (
                     "<table><thead><tr><th style='width:7%'>슬롯</th><th style='width:11%'>상태</th>"
-                    "<th style='width:30%'>저장 항목</th><th style='width:15%'>초기 버킷·탐지</th>"
-                    "<th style='width:37%'>호너 해시 계산 근거 (base=31)</th></tr></thead><tbody>"
+                    "<th style='width:28%'>저장 항목</th><th style='width:19%'>초기 버킷·탐지</th>"
+                    "<th style='width:35%'>호너 해시 계산 근거 (base=31)</th></tr></thead><tbody>"
                     + "".join(rows)
                     + "</tbody></table>"
                 )
+                extra_stat = f" · 충돌 이동 키 <code>{displaced_cnt}개</code> · 최대 이동 <code>+{max_dist}</code>"
                 title_label = "선형 탐지 (Linear Probing)"
 
             body = f"""
             <div class="card">
               <h1>해시 테이블 내부 상태 — {title_label}</h1>
               {tabs}
-              <p>테이블 크기 <code>M = {cap}</code> · 저장 항목 <code>N = {cnt}</code> · 적재율 <code>α = {alpha:.3f}</code> · 해시 공식 <code>h = (31*h + ord(c)) % M</code></p>
+              <p>테이블 크기 <code>M = {cap}</code> · 저장 항목 <code>N = {cnt}</code> · 적재율 <code>α = {alpha:.3f}</code>{extra_stat} · 해시 공식 <code>h = (31*h + ord(c)) % M</code></p>
               {grid_html}
             </div>
             """

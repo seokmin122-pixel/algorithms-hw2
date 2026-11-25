@@ -128,6 +128,10 @@ class LinearProbingHashTable:
         found, value, _ = self.get_with_probes(key, default)
         return value if found else default
 
+    def find(self, key: str, default=None) -> tuple:
+        """(found: bool, value, probes: int)를 반환한다 (HashTable 인터페이스 호환)."""
+        return self.get_with_probes(key, default)
+
     def contains(self, key: str) -> bool:
         found, _, _ = self.get_with_probes(key)
         return found

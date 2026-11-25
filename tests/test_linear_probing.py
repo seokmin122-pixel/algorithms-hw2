@@ -80,6 +80,23 @@ class TestLinearProbingHashTable(unittest.TestCase):
         for i in range(120):
             self.assertEqual(ht.get(f"lp-{i}"), i * 10)
 
+    def test_common_interface_find_in_len_load_factor(self):
+        from src.hash_table import HashTable
+        for cls in (HashTable, LinearProbingHashTable):
+            ht = cls(capacity=8, auto_resize=False)
+            ht.put("alpha", 100)
+            self.assertEqual(len(ht), 1)
+            self.assertIn("alpha", ht)
+            self.assertNotIn("beta", ht)
+            self.assertAlmostEqual(ht.load_factor(), 1 / 8)
+            found, val, probes = ht.find("alpha")
+            self.assertTrue(found)
+            self.assertEqual(val, 100)
+            self.assertGreaterEqual(probes, 1)
+            found_m, val_m, _ = ht.find("missing")
+            self.assertFalse(found_m)
+            self.assertIsNone(val_m)
+
 
 if __name__ == "__main__":
     unittest.main()

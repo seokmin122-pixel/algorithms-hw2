@@ -26,10 +26,10 @@ from src.shortener import UrlShortener
 class ShortenerStore:
     """웹 서버가 두 해시 테이블 구현체(체이닝·선형탐지)를 동시에 비교 표시하도록 관리."""
 
-    def __init__(self, initial_capacity: int = 8):
+    def __init__(self, initial_capacity: int = 8, default_mode: str = "chaining"):
         self.chaining = UrlShortener(table_factory=HashTable, initial_capacity=initial_capacity)
         self.linear = UrlShortener(table_factory=LinearProbingHashTable, initial_capacity=initial_capacity)
-        self.active_mode = "chaining"
+        self.active_mode = "linear" if default_mode == "linear" else "chaining"
 
     def shorten(self, url: str) -> str:
         code_c = self.chaining.shorten(url)
@@ -309,10 +309,10 @@ def make_handler(store: ShortenerStore):
     return ShortenerHandler
 
 
-def run_server(port: int = 8000, host: str = "0.0.0.0") -> None:
-    store = ShortenerStore(initial_capacity=8)
+def run_server(port: int = 8000, host: str = "0.0.0.0", table_mode: str = "chaining") -> None:
+    store = ShortenerStore(initial_capacity=8, default_mode=table_mode)
     server = HTTPServer((host, port), make_handler(store))
-    print(f"URL 단축기 서버 실행 중: http://localhost:{port} (종료: Ctrl+C)")
+    print(f"URL 단축기 서버 실행 중 ({store.active_mode}): http://localhost:{port} (종료: Ctrl+C)")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
@@ -325,8 +325,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="URL 단축기 웹 서버")
     parser.add_argument("--port", type=int, default=8000, help="서버 포트 번호 (기본값: 8000)")
     parser.add_argument("--host", type=str, default="0.0.0.0", help="바인딩 호스트")
+    parser.add_argument(
+        "--table",
+        choices=("chaining", "linear"),
+        default="chaining",
+        help="기본 해시 테이블 방식 (chaining 또는 linear)",
+    )
     args = parser.parse_args()
-    run_server(port=args.port, host=args.host)
+    run_server(port=args.port, host=args.host, table_mode=args.table)
 
 
 if __name__ == "__main__":

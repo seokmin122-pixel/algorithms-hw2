@@ -60,6 +60,6 @@
 4. 선형 탐지 끝 칸(`M - 1`)에서 충돌 시 `0`번 칸으로 순환(wrap-around) 배치 및 조회.
 5. 선형 탐지 클러스터 중간 키 삭제 후 뒤쪽 키 조회 성공(tombstone 처리) 및 tombstone 슬롯 재사용.
 6. 고정 크기(`auto_resize=False`) 선형 탐지 테이블이 가득 찼을 때 새 키 삽입 시 `OverflowError`, 기존 키 갱신은 성공.
-7. 체이닝(`α > 0.75`)·선형 탐지(`α > 0.5`) 자동 리사이징 이후 모든 키-값 무손실 보존.
-8. `UrlShortener`가 `HashTable`과 `LinearProbingHashTable` 두 구현체 모두에서 중복 URL 멱등성·미등록 코드 `None`·잘못된 URL(`""`, `"ftp://..."`, `"not-a-url"`) `ValueError`를 동일하게 통과.
+7. 체이닝은 `α > 0.75`, 선형 탐지는 `α > 0.5`일 때 크기를 2배로 늘리는데, 늘린 뒤에도 넣어 둔 키와 값이 하나도 빠지지 않아야 한다.
+8. `UrlShortener`에 `HashTable`과 `LinearProbingHashTable` 중 어느 쪽을 넣어도 결과가 같아야 한다. 같은 URL을 두 번 넣으면 같은 코드가 나오고, 등록되지 않은 코드는 `None`을 돌려주고, 잘못된 URL(`""`, `"ftp://..."`, `"not-a-url"`)은 `ValueError`가 난다.
 9. 정적 AST 검사로 `src/*.py` 전체에 `dict`, `set`, `hash()` 사용이 0건임을 자동 검증.

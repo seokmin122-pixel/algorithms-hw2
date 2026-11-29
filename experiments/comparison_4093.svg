@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380">
+  <style>text { font-family: "Malgun Gothic", "Pretendard", sans-serif; }</style>
+  <rect x="0" y="0" width="640" height="380" fill="#f8fafc"/>
+  <text x="320" y="28" text-anchor="middle" font-size="14" font-weight="800" fill="#0f172a">개별 체이닝 적재율(α)별 평균 비교 횟수 (M=4093, 20회 평균)</text>
+  <text x="20" y="175" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" transform="rotate(-90 20 175)">평균 비교 횟수</text>
+  <text x="335" y="336" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">적재율 (α = N / M)</text>
+  <rect x="70" y="50" width="530" height="250" fill="#ffffff" stroke="#cbd5e1"/>
+<line x1="70" y1="300.0" x2="600" y2="300.0" stroke="#e2e8f0"/>
+<text x="62" y="304.0" text-anchor="end" font-size="11" fill="#475569">0</text>
+<line x1="70" y1="244.4" x2="600" y2="244.4" stroke="#e2e8f0"/>
+<text x="62" y="248.4" text-anchor="end" font-size="11" fill="#475569">1</text>
+<line x1="70" y1="188.9" x2="600" y2="188.9" stroke="#e2e8f0"/>
+<text x="62" y="192.9" text-anchor="end" font-size="11" fill="#475569">2</text>
+<line x1="70" y1="133.3" x2="600" y2="133.3" stroke="#e2e8f0"/>
+<text x="62" y="137.3" text-anchor="end" font-size="11" fill="#475569">3</text>
+<line x1="70" y1="77.8" x2="600" y2="77.8" stroke="#e2e8f0"/>
+<text x="62" y="81.8" text-anchor="end" font-size="11" fill="#475569">4</text>
+<line x1="103.1" y1="50" x2="103.1" y2="300" stroke="#f1f5f9"/>
+<text x="103.1" y="317" text-anchor="middle" font-size="11" fill="#475569">0.25</text>
+<line x1="136.2" y1="50" x2="136.2" y2="300" stroke="#f1f5f9"/>
+<text x="136.2" y="317" text-anchor="middle" font-size="11" fill="#475569">0.5</text>
+<line x1="202.5" y1="50" x2="202.5" y2="300" stroke="#f1f5f9"/>
+<text x="202.5" y="317" text-anchor="middle" font-size="11" fill="#475569">1</text>
+<line x1="335.0" y1="50" x2="335.0" y2="300" stroke="#f1f5f9"/>
+<text x="335.0" y="317" text-anchor="middle" font-size="11" fill="#475569">2</text>
+<line x1="600.0" y1="50" x2="600.0" y2="300" stroke="#f1f5f9"/>
+<text x="600.0" y="317" text-anchor="middle" font-size="11" fill="#475569">4</text>
+<polyline fill="none" stroke="#0e7490" stroke-width="1.6" stroke-dasharray="5,4" points="103.1,237.5 136.2,230.6 202.5,216.7 335.0,188.9 600.0,133.3"/>
+<polyline fill="none" stroke="#0e7490" stroke-width="2.5" points="103.1,237.4 136.2,230.6 202.5,216.8 335.0,188.8 600.0,133.3"/>
+<circle cx="103.1" cy="237.4" r="3.4" fill="#0e7490"/>
+<circle cx="136.2" cy="230.6" r="3.4" fill="#0e7490"/>
+<circle cx="202.5" cy="216.8" r="3.4" fill="#0e7490"/>
+<circle cx="335.0" cy="188.8" r="3.4" fill="#0e7490"/>
+<circle cx="600.0" cy="133.3" r="3.4" fill="#0e7490"/>
+<polyline fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="5,4" points="103.1,286.1 136.2,272.2 202.5,244.4 335.0,188.9 600.0,77.8"/>
+<polyline fill="none" stroke="#7c3aed" stroke-width="2.5" points="103.1,286.0 136.2,272.9 202.5,244.2 335.0,190.3 600.0,78.2"/>
+<circle cx="103.1" cy="286.0" r="3.4" fill="#7c3aed"/>
+<circle cx="136.2" cy="272.9" r="3.4" fill="#7c3aed"/>
+<circle cx="202.5" cy="244.2" r="3.4" fill="#7c3aed"/>
+<circle cx="335.0" cy="190.3" r="3.4" fill="#7c3aed"/>
+<circle cx="600.0" cy="78.2" r="3.4" fill="#7c3aed"/>
+  <g transform="translate(95, 362)" font-size="11">
+    <line x1="0" y1="0" x2="22" y2="0" stroke="#0e7490" stroke-width="2.6"/><text x="28" y="4">성공 탐색 (실측)</text>
+    <line x1="125" y1="0" x2="147" y2="0" stroke="#0e7490" stroke-width="1.6" stroke-dasharray="5,4"/><text x="153" y="4" fill="#475569">이론 1+α/2</text>
+    <line x1="245" y1="0" x2="267" y2="0" stroke="#7c3aed" stroke-width="2.6"/><text x="273" y="4">실패 탐색 (실측)</text>
+    <line x1="370" y1="0" x2="392" y2="0" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="5,4"/><text x="398" y="4" fill="#475569">이론 α</text>
+  </g>
+</svg>
